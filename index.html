@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compass Gait Walking Robot Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Compass Gait Walking Robot Simulator</h1>
+        
+        <div class="main-content">
+            <div class="controls-panel">
+                <h3>Parameters</h3>
+                
+                <div class="parameter-group">
+                    <label>Mass (m): <span id="mass-value">1.0</span> kg</label>
+                    <input type="range" id="mass" min="0.5" max="3.0" step="0.1" value="1.0">
+                </div>
+                
+                <div class="parameter-group">
+                    <label>Leg Length (a): <span id="length-a-value">1.0</span> m</label>
+                    <input type="range" id="length-a" min="0.5" max="2.0" step="0.1" value="1.0">
+                </div>
+                
+                <div class="parameter-group">
+                    <label>Hip to COM (b): <span id="length-b-value">0.5</span> m</label>
+                    <input type="range" id="length-b" min="0.2" max="1.0" step="0.1" value="0.5">
+                </div>
+                
+                <div class="parameter-group">
+                    <label>Gravity (g): <span id="gravity-value">9.81</span> m/s²</label>
+                    <input type="range" id="gravity" min="5" max="15" step="0.1" value="9.81">
+                </div>
+                
+                <div class="parameter-group">
+                    <label>Slope (γ): <span id="slope-value">0.03</span> rad</label>
+                    <input type="range" id="slope" min="0.01" max="0.1" step="0.005" value="0.03">
+                </div>
+                
+                <div class="parameter-group">
+                    <label>Simulation Distance: <span id="max-distance-value">10</span> m</label>
+                    <input type="range" id="max-distance" min="5" max="20" step="1" value="10">
+                </div>
+                
+                <div class="button-group">
+                    <button id="start-btn">Start</button>
+                    <button id="pause-btn">Pause</button>
+                    <button id="reset-btn">Reset</button>
+                </div>
+                
+                <div class="preset-group">
+                    <h4>Working Presets</h4>
+                    <button id="preset1-btn" class="preset-btn">Stable Walk</button>
+                    <button id="preset2-btn" class="preset-btn">Slow Walk</button>
+                    <button id="preset3-btn" class="preset-btn">Long Legs</button>
+                </div>
+            </div>
+            
+            <div class="simulation-area">
+                <canvas id="canvas" width="1200" height="600"></canvas>
+                <div class="equations-panel">
+                    <h4>System Equations</h4>
+                    <div class="equation">M(q)q̈ + C(q,q̇)q̇ + τ(q,q̇) = Bτ</div>
+                </div>
+            </div>
+            
+            <div class="data-panel">
+                <canvas id="graph-canvas" width="600" height="300"></canvas>
+            </div>
+        </div>
+        
+        <!-- Educational Content Section -->
+        <div class="educational-content">
+            <h2>Understanding the Compass Gait Walker</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🤖 What is a Compass Gait?</h3>
+                    <p>The compass gait is the <strong>simplest model of bipedal walking</strong>, consisting of two rigid legs connected at a hip joint. Like a compass, the legs swing alternately to create forward motion. This model captures the fundamental dynamics of walking with minimal complexity.</p>
+                    
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Two rigid legs (no knees)</li>
+                        <li>Single hip joint</li>
+                        <li>Point masses at hip and leg centers</li>
+                        <li>Passive dynamics (no motors or control)</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>⚡ How Does It Work?</h3>
+                    <p>The compass gait walker is a <strong>passive dynamic system</strong> that converts gravitational potential energy into walking motion:</p>
+                    
+                    <ol>
+                        <li><strong>Energy Source:</strong> Gravity provides energy as the walker moves downhill</li>
+                        <li><strong>Swing Phase:</strong> One leg swings forward like a pendulum while the other supports</li>
+                        <li><strong>Impact:</strong> When the swing foot hits the ground, an impulsive collision occurs</li>
+                        <li><strong>Role Swap:</strong> The legs instantly switch roles - new stance, new swing</li>
+                        <li><strong>Repeat:</strong> The cycle continues, creating stable walking motion</li>
+                    </ol>
+                    
+                    <p class="highlight">🔄 <strong>The magic:</strong> This simple system can walk stably down a slope without any motors or control systems!</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🎯 Why Is This Important?</h3>
+                    <p>The compass gait model is fundamental to understanding bipedal locomotion:</p>
+                    
+                    <div class="importance-grid">
+                        <div class="importance-item">
+                            <h4>🧠 Scientific Understanding</h4>
+                            <p>Reveals the basic principles of how walking works, including stability, energy transfer, and periodic motion.</p>
+                        </div>
+                        
+                        <div class="importance-item">
+                            <h4>🤖 Robotics Foundation</h4>
+                            <p>Serves as the starting point for designing walking robots. Many advanced bipedal robots build upon these principles.</p>
+                        </div>
+                        
+                        <div class="importance-item">
+                            <h4>🏥 Medical Applications</h4>
+                            <p>Helps understand human gait disorders, design prosthetics, and develop rehabilitation strategies.</p>
+                        </div>
+                        
+                        <div class="importance-item">
+                            <h4>⚙️ Engineering Efficiency</h4>
+                            <p>Shows how to achieve locomotion with minimal energy - crucial for battery-powered robots.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🌍 Real-World Examples</h3>
+                    <p>The principles of compass gait walking appear in various forms around us:</p>
+                    
+                    <div class="examples-grid">
+                        <div class="example">
+                            <h4>🚶‍♂️ Human Walking</h4>
+                            <p>When humans walk normally, our legs act similarly to a compass gait - one leg swings forward as a pendulum while the other supports our weight. The impact when our foot hits the ground transfers energy through our body.</p>
+                        </div>
+                        
+                        <div class="example">
+                            <h4>🦆 Toddler Learning to Walk</h4>
+                            <p>Young children naturally use a compass gait-like motion when learning to walk. They keep their legs relatively straight and use gravity to help swing each leg forward, similar to the passive dynamics of the model.</p>
+                        </div>
+                        
+                        <div class="example">
+                            <h4>🏔️ Hiking Downhill</h4>
+                            <p>When hiking down steep slopes, people often adopt a compass gait-like strategy - keeping legs relatively straight and using gravity to assist forward motion, demonstrating the energy efficiency of this approach.</p>
+                        </div>
+                        
+                        <div class="example">
+                            <h4>🎪 Stilt Walking</h4>
+                            <p>Stilt walkers use rigid, straight "legs" and rely on pendulum-like swinging motions to move forward - very similar to the compass gait model with extended leg lengths.</p>
+                        </div>
+                        
+                        <div class="example">
+                            <h4>🤖 Boston Dynamics & ASIMO</h4>
+                            <p>Many famous walking robots incorporate compass gait principles in their control systems, using passive dynamics during certain phases of walking to improve efficiency and naturalness.</p>
+                        </div>
+                        
+                        <div class="example">
+                            <h4>🦵 Prosthetic Legs</h4>
+                            <p>Modern prosthetic legs often use pendulum mechanics and passive energy return (like springs) to mimic the natural energy exchange seen in compass gait walking.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🔬 Interactive Learning</h3>
+                    <p>Use this simulator to explore how different parameters affect walking:</p>
+                    
+                    <div class="learning-tips">
+                        <div class="tip">
+                            <strong>💪 Mass Effects:</strong> Try increasing the mass - heavier walkers have more momentum but need more energy to change direction.
+                        </div>
+                        
+                        <div class="tip">
+                            <strong>📏 Leg Length:</strong> Longer legs create longer strides but may be less stable. Find the optimal length!
+                        </div>
+                        
+                        <div class="tip">
+                            <strong>⛰️ Slope Angle:</strong> Too steep and the walker goes too fast; too shallow and it stops. There's a perfect angle for stable walking.
+                        </div>
+                        
+                        <div class="tip">
+                            <strong>🎯 Center of Mass:</strong> Adjusting the hip-to-COM distance (b) changes the pendulum dynamics and stability.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="rk4.js"></script>
+    <script src="compass-gait.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
